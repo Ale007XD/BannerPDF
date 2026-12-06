@@ -12,9 +12,11 @@ needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="Node не 
 RUNNER = r"""
 const vm = require("vm"), fs = require("fs");
 const cfg = JSON.parse(process.argv[2]);
-const beats = [], bodies = [], store = Object.assign({}, cfg.storage || {});
+const beats = [], bodies = [], store = Object.assign({}, cfg.storage || {}), sstore = Object.assign({}, cfg.session || {});
 const sandbox = {
   location: { pathname: cfg.path || "/", hostname: "bannerbot.ru", search: cfg.search || "" },
+  sessionStorage: cfg.nosession ? { getItem: () => { throw new Error("denied"); }, setItem: () => { throw new Error("denied"); } }
+    : { getItem: k => (k in sstore ? sstore[k] : null), setItem: (k, v) => { sstore[k] = String(v); } },
   localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
   navigator: Object.assign({ userAgent: "Mozilla/5.0 (Windows NT 10.0) Chrome/154", sendBeacon: cfg.nobeacon ? undefined : (u, b) => { beats.push(u); return true; } }, cfg.nav || {}),
   document: { referrer: cfg.referrer || "", addEventListener: () => {} },
@@ -22,7 +24,7 @@ const sandbox = {
 };
 sandbox.window = sandbox;
 vm.runInNewContext(fs.readFileSync(process.argv[1], "utf8"), sandbox);
-console.log(JSON.stringify({ beats: beats.length, bodies, entry: sandbox.trackEntry(), store }));
+console.log(JSON.stringify({ beats: beats.length, bodies, entry: sandbox.trackEntry(), store, session: sstore }));
 """
 
 
@@ -98,3 +100,44 @@ class TestUtmLabel:
 
     def test_utm_stores_nothing_in_browser(self):
         assert run(search="?utm_source=avito")["store"] == {}
+
+
+@needs_node
+class TestFirstTouch:
+    def test_external_landing_is_remembered_in_session(self):
+        out = run(referrer="https://www.google.com/")
+        assert out["session"] == {"ft": "google"} and out["store"] == {}
+
+    def test_utm_landing_is_remembered(self):
+        assert run(search="?utm_source=avito")["session"] == {"ft": "utm-avito"}
+
+    def test_internal_navigation_keeps_first_touch_and_appends_page(self):
+        out = run(referrer="https://bannerbot.ru/razmery-bannerov/", session={"ft": "google"}, nobeacon=True)
+        assert out["entry"] == "google/razmery-bannerov/"
+        assert out["session"] == {"ft": "google"}
+        assert out["bodies"][0]["source"] == "internal"
+
+    def test_funnel_events_use_composed_entry(self):
+        out = run(referrer="https://bannerbot.ru/a/", session={"ft": "utm-avito"}, nobeacon=True)
+        assert out["entry"] == "utm-avito/a/"
+
+    def test_too_long_composition_falls_back_to_first_touch(self):
+        ref = "https://bannerbot.ru/" + "a" * 60 + "/"
+        assert run(referrer=ref, session={"ft": "utm-avito"})["entry"] == "utm-avito"
+
+    def test_internal_without_first_touch_keeps_old_behaviour(self):
+        assert run(referrer="https://bannerbot.ru/baner-arenda/")["entry"] == "/baner-arenda/"
+
+    def test_new_external_landing_overwrites_first_touch(self):
+        assert run(referrer="https://yandex.ru/", session={"ft": "google"})["session"] == {"ft": "yandex"}
+
+    def test_invalid_stored_value_is_ignored(self):
+        assert run(referrer="https://bannerbot.ru/a/", session={"ft": "<x>"})["entry"] == "/a/"
+
+    def test_nothing_is_stored_when_counting_is_off(self):
+        assert run(nav={"doNotTrack": "1"}, referrer="https://yandex.ru/")["session"] == {}
+        assert run(nav={"globalPrivacyControl": True}, search="?utm_source=avito")["session"] == {}
+
+    def test_unavailable_session_storage_does_not_break_counting(self):
+        out = run(referrer="https://bannerbot.ru/a/", nosession=True)
+        assert out["beats"] == 1 and out["entry"] == "/a/"

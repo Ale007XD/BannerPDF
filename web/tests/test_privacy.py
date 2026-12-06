@@ -32,16 +32,21 @@ def test_no_third_party_resources_are_loaded_by_pages():
         assert not re.search(r'<img[^>]+src="https?://', html), page
 
 
-def test_own_counter_uses_no_cookies_and_only_the_opt_out_flag_in_storage():
+def test_own_counter_uses_no_cookies_and_only_two_flags_in_storage():
     code = re.sub(r"/\*.*?\*/", "", (FRONT / "kit.js").read_text(encoding="utf-8"), flags=re.S)
     code = re.sub(r"(?m)^\s*//.*$", "", code)  # строчные комментарии
-    for word in ("document.cookie", "sessionStorage", "indexedDB"):
+    for word in ("document.cookie", "indexedDB"):
         assert word not in code, word
     # localStorage разрешён только для флага отключения счётчика «nt» (см. /privacy/)
     assert "localStorage[" not in code
     keys = set(re.findall(r'localStorage\.(?:getItem|setItem|removeItem)\("([^"]*)"', code))
     assert keys == {"nt"}
     assert len(re.findall(r"localStorage", code)) == len(re.findall(r'localStorage\.(?:getItem|setItem)\("nt"', code))
+    # sessionStorage разрешён только для метки первого входа «ft» (до закрытия вкладки, см. /privacy/)
+    assert "sessionStorage[" not in code
+    session_keys = set(re.findall(r'sessionStorage\.(?:getItem|setItem|removeItem)\("([^"]*)"', code))
+    assert session_keys == {"ft"}
+    assert len(re.findall(r"sessionStorage", code)) == len(re.findall(r'sessionStorage\.(?:getItem|setItem)\("ft"', code))
 
 
 def test_every_page_links_to_the_policy():
