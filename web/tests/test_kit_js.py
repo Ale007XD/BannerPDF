@@ -12,17 +12,17 @@ needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="Node не 
 RUNNER = r"""
 const vm = require("vm"), fs = require("fs");
 const cfg = JSON.parse(process.argv[2]);
-const beats = [], store = Object.assign({}, cfg.storage || {});
+const beats = [], bodies = [], store = Object.assign({}, cfg.storage || {});
 const sandbox = {
   location: { pathname: cfg.path || "/", hostname: "bannerbot.ru", search: cfg.search || "" },
   localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
-  navigator: Object.assign({ userAgent: "Mozilla/5.0 (Windows NT 10.0) Chrome/154", sendBeacon: (u, b) => { beats.push(u); return true; } }, cfg.nav || {}),
+  navigator: Object.assign({ userAgent: "Mozilla/5.0 (Windows NT 10.0) Chrome/154", sendBeacon: cfg.nobeacon ? undefined : (u, b) => { beats.push(u); return true; } }, cfg.nav || {}),
   document: { referrer: cfg.referrer || "", addEventListener: () => {} },
-  Blob, URL, JSON, fetch: () => {},
+  Blob, URL, URLSearchParams, JSON, fetch: (u, o) => { beats.push(u); bodies.push(JSON.parse(o.body)); },
 };
 sandbox.window = sandbox;
 vm.runInNewContext(fs.readFileSync(process.argv[1], "utf8"), sandbox);
-console.log(JSON.stringify({ beats: beats.length, entry: sandbox.trackEntry(), store }));
+console.log(JSON.stringify({ beats: beats.length, bodies, entry: sandbox.trackEntry(), store }));
 """
 
 
@@ -74,3 +74,27 @@ class TestEntryLabel:
 
     def test_entry_is_empty_when_counting_is_off(self):
         assert run(nav={"doNotTrack": "1"}, referrer="https://yandex.ru/")["entry"] == ""
+
+
+@needs_node
+class TestUtmLabel:
+    def test_utm_source_becomes_entry_label(self):
+        assert run(search="?utm_source=avito")["entry"] == "utm-avito"
+        assert run(search="?size=3x2&utm_source=Telegram&utm_medium=x")["entry"] == "utm-telegram"
+
+    def test_utm_overrides_referrer_entry_but_keeps_source_category(self):
+        out = run(search="?utm_source=vk", referrer="https://vk.com/", nobeacon=True)
+        assert out["entry"] == "utm-vk"
+        assert out["bodies"][0]["source"] == "other" and out["bodies"][0]["detail"] == "utm-vk"
+
+    def test_landing_pageview_carries_utm_label_only_when_present(self):
+        assert run(nobeacon=True)["bodies"][0]["detail"] == ""
+        assert run(search="?utm_source=avito", nobeacon=True)["bodies"][0]["detail"] == "utm-avito"
+
+    @pytest.mark.parametrize("bad", ["a b", "<script>", "x" * 25, "", "ав-ито"])
+    def test_invalid_utm_is_ignored(self, bad):
+        from urllib.parse import quote
+        assert run(search="?utm_source=" + quote(bad))["entry"] == "direct"
+
+    def test_utm_stores_nothing_in_browser(self):
+        assert run(search="?utm_source=avito")["store"] == {}

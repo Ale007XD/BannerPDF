@@ -26,10 +26,20 @@ def table(head, rows):
     return f'<div class="tw"><table><tr>{th}</tr>{tr}</table></div>'
 
 
+# Ключи типовых размеров конструктора (templates.json) в порядке SIZES
+TABLE_SIZE_KEYS = ["3x3", "3x2", "2x2", "2x1", "1.5x1", "1x1", "1.5x0.5", "1x0.5"]
+
+
+def size_link(key):
+    """Ссылка в конструктор с этим размером: посетитель попадает в тот формат, который смотрел в таблице."""
+    q = urlencode({"size": key, "text1": "ВАША РЕКЛАМА", "text2": "Ваш телефон"}, quote_via=quote)
+    return f'<a data-track="cta_click" data-track-detail="row-{key}" href="/?{q}">Собрать</a>'
+
+
 def sizes_table():
-    return table(["Размер", "Мм", "Площадь, м²", "Люверсов, шаг 50 см", "Люверсов, шаг 30 см"],
-                 [[n, f"{w}×{h}", f"{w * h / 1e6:g}", eyelets(w, h, 500), eyelets(w, h, 300)]
-                  for n, w, h in SIZES])
+    return table(["Размер", "Мм", "Площадь, м²", "Люверсов, шаг 50 см", "Люверсов, шаг 30 см", "Макет"],
+                 [[n, f"{w}×{h}", f"{w * h / 1e6:g}", eyelets(w, h, 500), eyelets(w, h, 300), size_link(k)]
+                  for (n, w, h), k in zip(SIZES, TABLE_SIZE_KEYS)])
 
 
 def distance_table():
@@ -561,7 +571,7 @@ def render(p):
 {rel_html}
 <p class="bc"><a href="/requisites.html">Реквизиты и оплата</a> · <a href="/privacy/">Политика обработки персональных данных</a></p>
 </main>
-<script src="/kit.js?v=1" defer></script>
+<script src="/kit.js?v=2" defer></script>
 </body></html>
 """
 

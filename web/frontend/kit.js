@@ -12,6 +12,17 @@
   var FUNNEL = { preview_generated: 1, start_order: 1, payment_started: 1, download_success: 1, prefill: 1 };
   var SAFE = /^[A-Za-z0-9\/._-]{0,64}$/;
 
+  // Метка кампании из ?utm_source=...: только короткое слово (avito, telegram, vk), остальные UTM не читаем.
+  // Ничего не сохраняется: метка живёт в этой загрузке страницы и уходит вместе с событиями и заказом.
+  var UTM_RE = /^[a-z0-9_-]{1,24}$/;
+  function utmLabel() {
+    try {
+      var v = new URLSearchParams(w.location.search).get("utm_source");
+      v = v ? v.toLowerCase() : "";
+      return UTM_RE.test(v) ? "utm-" + v : "";
+    } catch (e) { return ""; }
+  }
+
   function classify() {
     var ref = d.referrer;
     if (!ref) return { source: "direct", entry: "direct" };
@@ -28,6 +39,9 @@
   }
 
   var origin = classify();
+  var utm = utmLabel();
+  // Метка кампании важнее реферера: источник (категория) остаётся прежним, а метка входа становится utm-<имя>.
+  if (utm) origin.entry = utm;
 
   // Не считаем роботов и автоматизацию, а также тех, кто включил «Не отслеживать» (DNT) или
   // Global Privacy Control. Владелец отключает счётчик у себя, открыв любую страницу с ?notrack=1:
@@ -67,5 +81,5 @@
     if (el) track(el.getAttribute("data-track"), el.getAttribute("data-track-detail") || "");
   });
 
-  track("pageview", "");
+  track("pageview", utm);
 })(window, document);

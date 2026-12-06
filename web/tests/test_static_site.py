@@ -775,3 +775,16 @@ class TestPromoCheckWiring:
     def test_price_markup_kept_for_seo_and_old_price_style_exists(self):
         assert f'<span class="buy-price">{PRICE} ₽</span>' in INDEX   # JSON-LD/описание берут цену отсюда
         assert ".buy-price-old" in INDEX and "line-through" in INDEX
+
+
+def test_sizes_table_links_each_row_to_its_own_size():
+    """Ссылка в строке таблицы ведёт в конструктор с этим размером (ключи есть в templates.json)."""
+    import json
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "frontend" / "razmery-bannerov" / "index.html").read_text(encoding="utf-8")
+    keys = {s["key"] for s in json.loads((root / "templates.json").read_text(encoding="utf-8"))["sizes"]}
+    linked = re.findall(r'data-track-detail="row-([^"]+)" href="/\?size=([^&"]+)&', html)
+    assert len(linked) == len(keys) == 8
+    assert all(detail == size and size in keys for detail, size in linked)
