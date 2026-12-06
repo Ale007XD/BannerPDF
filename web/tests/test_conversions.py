@@ -28,6 +28,11 @@ def test_missing_or_broken_config_still_counts_without_label(set_env, init_test_
     assert ("order_paid", "/", "server", "", 2) in rows
 
 
+def test_order_free_is_accepted_event(set_env, init_test_db):
+    record_order_event("order_free", json.dumps({"entry": "direct"}))
+    assert ("order_free", "/", "server", "direct", 1) in _rows(init_test_db)
+
+
 @pytest.mark.parametrize("value", ["/baner-3-na-3/", "yandex", "direct", ""])
 def test_clean_label_accepts_valid_values(value):
     assert stat_store.clean_label(value) == value

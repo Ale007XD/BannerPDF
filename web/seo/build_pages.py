@@ -512,8 +512,12 @@ def render(p):
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
     rel = " · ".join(f'<a href="/{s}/">{title_by_slug[s]}</a>' for s in p["related"])
     url = f"{SITE}/{p['slug']}/"
-    cta_html = "" if p.get("nocta") else (
-        f'<p style="margin-top:32px"><a class="btn" data-track="cta_click" href="{cta_href(p["slug"])}">Собрать макет — 299 ₽</a></p>')
+    def cta(pos, margin):
+        return (f'<p style="margin-top:{margin}px"><a class="btn" data-track="cta_click" data-track-detail="{pos}" '
+                f'href="{cta_href(p["slug"])}">Собрать макет — 299 ₽</a></p>')
+    # Две кнопки: сверху (видна без прокрутки) и внизу; метка top/bottom показывает, какая работает.
+    cta_html = "" if p.get("nocta") else cta("bottom", 32)
+    cta_top = "" if p.get("nocta") else cta("top", 16) + "\n"
     rel_html = f'<p class="bc">Читайте также: {rel}</p>' if p["related"] else ""
     ld = ('{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
           f'{{"@type":"ListItem","position":1,"name":"BannerBot","item":"{SITE}/"}},'
@@ -544,7 +548,7 @@ def render(p):
 <p class="bc"><a href="/">BannerBot</a> › {p['h1']}</p>
 <h1>{p['h1']}</h1>
 <p>{p['lead']}</p>
-{body}
+{cta_top}{body}
 <h2>Частые вопросы</h2>{faq}
 {cta_html}
 {rel_html}

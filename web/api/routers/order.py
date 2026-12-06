@@ -135,8 +135,14 @@ def transition(order_id: str, event: str) -> OrderStatus:
     # Вне транзакции выше (у reclaim своё соединение); сбой сюда не пробрасываем: заказ уже оплачен.
     if to_status == OrderStatus.PAID:
         with get_db() as conn:
-            paid_row = conn.execute("SELECT config_json FROM web_orders WHERE id = ?", (order_id,)).fetchone()
+            paid_row = conn.execute(
+                "SELECT config_json, amount_rub FROM web_orders WHERE id = ?", (order_id,)
+            ).fetchone()
         record_order_event("order_paid", paid_row["config_json"] if paid_row else None)
+        # Бесплатный заказ (промокод 100%) тоже уходит в order_paid; отдельное событие
+        # позволяет отделить его от реальной оплаты (order_paid − order_free).
+        if paid_row and paid_row["amount_rub"] == 0:
+            record_order_event("order_free", paid_row["config_json"])
         try:
             promo_store.reclaim_for_order(order_id)
         except Exception:

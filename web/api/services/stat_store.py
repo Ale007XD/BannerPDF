@@ -18,7 +18,7 @@ EVENTS = frozenset({
     "pageview", "prefill", "preview_generated", "start_order", "payment_started",
     "download_success", "example_click", "cta_click", "custom_contact_click", "custom_link_click",
     # серверные события: считаются на сервере, не зависят от браузера, блокировщиков и редиректов оплаты
-    "order_paid", "file_downloaded",
+    "order_paid", "order_free", "file_downloaded",
 })
 SOURCES = frozenset({"direct", "yandex", "google", "internal", "other", "server"})
 
