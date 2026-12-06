@@ -8,7 +8,12 @@ BannerBot — работающий веб-сервис, который соби�
 
 **Сайт:** [bannerbot.ru](https://bannerbot.ru) · **Репозиторий:** [Ale007XD/BannerPDF](https://github.com/Ale007XD/BannerPDF) · **Документация API (Swagger):** `/api/docs` на сайте · **Корпоративный API:** [API.md](API.md)
 
-![Шапка обычной страницы и страницы партнёра](docs/partners/header-compare.png)
+<p>
+  <img src="docs/screenshots/constructor.jpg" width="420" alt="Конструктор BannerBot: превью, размер, цвета, текст">
+  <img src="docs/screenshots/partner-page.jpg" width="420" alt="Тот же конструктор под брендом типографии «Реклама-Сити»">
+</p>
+
+*Слева: конструктор BannerBot. Справа: тот же конструктор по партнёрской ссылке, с логотипом и телефоном типографии.*
 
 ---
 
