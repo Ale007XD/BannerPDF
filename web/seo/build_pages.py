@@ -520,6 +520,23 @@ def cta_href(slug):
     return "/?" + urlencode(params, quote_via=quote) if params else "/"
 
 
+# Языки сайта. Сейчас публикуется только ru; en подключается добавлением страниц с lang="en"
+# и поля alternates (см. docs/I18N.md). Пока у страницы нет переводов, hreflang не выводится.
+DEFAULT_LANG = "ru"
+OG_LOCALE = {"ru": "ru_RU", "en": "en_US"}
+
+
+def hreflang_links(p) -> str:
+    """<link rel="alternate" hreflang> для страницы с переводами: все версии, себя и x-default."""
+    alts = p.get("alternates") or {}
+    if not alts:
+        return ""
+    lang = p.get("lang", DEFAULT_LANG)
+    versions = {lang: f"{SITE}/{p['slug']}/", **{l: f"{SITE}{path}" for l, path in alts.items()}}
+    out = "".join(f'<link rel="alternate" hreflang="{l}" href="{u}">\n' for l, u in sorted(versions.items()))
+    return out + f'<link rel="alternate" hreflang="x-default" href="{versions[DEFAULT_LANG]}">\n' if DEFAULT_LANG in versions else out
+
+
 def render(p):
     title_by_slug = {q["slug"]: q["h1"] for q in PAGES}
     body = ""
@@ -541,17 +558,17 @@ def render(p):
           f'{{"@type":"ListItem","position":1,"name":"BannerBot","item":"{SITE}/"}},'
           f'{{"@type":"ListItem","position":2,"name":"{p["h1"]}","item":"{url}"}}]}}')
     return f"""<!DOCTYPE html>
-<html lang="ru">
+<html lang="{p.get('lang', DEFAULT_LANG)}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{p['title']}</title>
 <meta name="description" content="{p['desc']}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+{hreflang_links(p)}<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="article"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="BannerBot">
+<meta property="og:type" content="article"><meta property="og:locale" content="{OG_LOCALE[p.get('lang', DEFAULT_LANG)]}"><meta property="og:site_name" content="BannerBot">
 <meta property="og:title" content="{p['title']}"><meta property="og:description" content="{p['desc']}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/static/og/og-image.jpg">
 <meta property="og:image:secure_url" content="{SITE}/static/og/og-image.jpg">
@@ -577,16 +594,29 @@ def render(p):
 """
 
 
+def sitemap_xml(pages) -> str:
+    """sitemap.xml; для страниц с переводами добавляет xhtml:link (взаимные ссылки по языкам)."""
+    entries = [(f"{SITE}/", {}), (f"{SITE}/requisites.html", {})]
+    for p in pages:
+        alts = {}
+        if p.get("alternates"):
+            alts = {p.get("lang", DEFAULT_LANG): f"{SITE}/{p['slug']}/"}
+            alts.update({l: f"{SITE}{path}" for l, path in p["alternates"].items()})
+        entries.append((f"{SITE}/{p['slug']}/", alts))
+    ns = ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' if any(a for _, a in entries) else ""
+    body = ""
+    for loc, alts in entries:
+        links = "".join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n' for l, u in sorted(alts.items()))
+        body += f"  <url>\n    <loc>{loc}</loc>\n{links}  </url>\n"
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"{ns}>\n{body}</urlset>\n'
+
+
 def main():
     for p in PAGES:
         d = OUT / p["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(render(p), encoding="utf-8")
-    urls = [f"{SITE}/", f"{SITE}/requisites.html"] + [f"{SITE}/{p['slug']}/" for p in PAGES]
-    body = "".join(f"  <url>\n    <loc>{u}</loc>\n  </url>\n" for u in urls)
-    (OUT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
-        encoding="utf-8")
+    (OUT / "sitemap.xml").write_text(sitemap_xml(PAGES), encoding="utf-8")
 
 
 if __name__ == "__main__":

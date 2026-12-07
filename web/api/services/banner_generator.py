@@ -51,6 +51,18 @@ def _site_host(base_url: str) -> str:
 
 logger = logging.getLogger(__name__)
 
+# Надпись плашки на превью по языку интерфейса. Язык берётся из data["lang"]; неизвестный или
+# пустой даёт русский, поэтому текущие заказы и API не меняются.
+WATERMARK_TEXT = {
+    "ru": "Сделано за 3 минуты в {host}",
+    "en": "Made in 3 minutes at {host}",
+}
+
+
+def _watermark_text(lang: object, base_url: str) -> str:
+    template = WATERMARK_TEXT.get(lang if isinstance(lang, str) else "", WATERMARK_TEXT["ru"])
+    return template.format(host=_site_host(base_url))
+
 # ---------------------------------------------------------------------------
 # Регистрация шрифтов в ReportLab (при первом вызове)
 # ---------------------------------------------------------------------------
@@ -298,7 +310,7 @@ def create_preview_jpeg(data: dict) -> io.BytesIO:
     # + та же надпись по диагонали (см. _draw_diagonal_watermark).
     # Ширина ≈ 1/4 ширины баннера; шрифт подбирается по ширине плашки.
     # Фон: чёрный полупрозрачный; для чёрного фона — белый полупрозрачный.
-    wm_text = f"Сделано за 3 минуты в {_site_host(SITE_BASE_URL)}"
+    wm_text = _watermark_text(data.get("lang"), SITE_BASE_URL)
     wm_font_path = FONTS.get("Golos Text") or next(iter(FONTS.values()))
 
     wm_target_w = int(w_px * 0.25)   # целевая ширина плашки = 1/4 баннера
