@@ -11,7 +11,7 @@ POST /api/preview — генерация JPEG-превью баннера.
 
 import asyncio
 import logging
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, model_validator
@@ -38,6 +38,7 @@ class PreviewRequest(BaseModel):
     text_color: str            = Field(...)
     font:       str            = Field(...)
     text_lines: list[TextLine] = Field(..., min_length=1, max_length=6)
+    lang:       Optional[Literal["ru", "en"]] = None   # язык надписи на превью; пусто = русский
 
     @model_validator(mode="after")
     def validate_size(self):
@@ -59,6 +60,8 @@ async def generate_preview(req: PreviewRequest):
         "font":       req.font,
         "text_lines": [{"text": item.text, "scale": item.scale / 100} for item in req.text_lines],
     }
+    if req.lang:
+        config["lang"] = req.lang
 
     # Размер — два режима
     if req.size_key:

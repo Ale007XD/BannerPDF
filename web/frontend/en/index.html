@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banner layout maker for print online: preview a CMYK PDF banner</title>
+  <meta name="description" content="Design a text banner online (100 to 3000 mm per side, up to 6 lines, 5 fonts) and preview it in print proportions. The print-ready CMYK PDF costs 299 RUB; payment currently works only with cards accepted by YooKassa." />
+  <link rel="canonical" href="https://bannerbot.ru/en/" />
+  <link rel="alternate" hreflang="ru" href="https://bannerbot.ru/" />
+  <link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://bannerbot.ru/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BannerBot" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Banner layout maker for print online: preview a CMYK PDF banner" />
+  <meta property="og:description" content="Design a text banner online and preview it in print proportions. The print-ready CMYK PDF costs 299 RUB; payment currently works only with cards accepted by YooKassa." />
+  <meta property="og:url" content="https://bannerbot.ru/en/" />
+  <meta property="og:image" content="https://bannerbot.ru/static/og/og-image.jpg" />
+  <meta property="og:image:alt" content="BannerBot: online text banner layout maker for print" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Banner layout maker for print online: preview a CMYK PDF banner" />
+  <meta name="twitter:description" content="Design a text banner online and preview it in print proportions." />
+  <meta name="twitter:image" content="https://bannerbot.ru/static/og/og-image.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BannerBot",
+    "url": "https://bannerbot.ru/en/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "description": "Online text banner layout maker: free preview, print-ready CMYK PDF."
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css?v=23">
+  <style>
+    /* ---- Custom size ---- */
+    .custom-size-block {
+      margin-top: 4px;
+    }
+
+    .custom-size-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-dim-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      box-sizing: border-box;
+      -moz-appearance: textfield;
+    }
+
+    .custom-dim-input::-webkit-outer-spin-button,
+    .custom-dim-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+
+    .custom-dim-input::placeholder {
+      color: var(--ink-3);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+
+    .custom-dim-input:focus {
+      border-color: var(--accent2);
+      background: var(--surface);
+    }
+
+    .custom-dim-input.active-custom {
+      border-color: var(--accent);
+      background: #fff5f3;
+    }
+
+    .custom-dim-input.error {
+      border-color: var(--accent);
+      background: #fff0ee;
+    }
+
+    .custom-size-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-3);
+      min-height: 16px;
+    }
+
+    .custom-size-hint.error {
+      color: var(--accent);
+    }
+
+    /* ---- Footer ---- */
+    .site-footer {
+      background: var(--ink);
+      margin-top: 32px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-copy {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .footer-link {
+      font-family: 'Onest', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .footer-link:hover {
+      color: #fff;
+    }
+
+    .footer-legal {
+      flex: 0 0 100%;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-family: 'Onest', sans-serif;
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-legal a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover {
+      color: rgba(255,255,255,0.7);
+    }
+    .en-notice { background: var(--card, #fff); border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-family: 'Onest', sans-serif; font-size: 14px; line-height: 1.55; color: var(--ink); }
+    .en-notice h2 { font-size: 15px; margin: 0 0 8px; }
+    .en-notice p { margin: 0 0 10px; }
+    .en-notice .en-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .en-notice .en-actions a { display: inline-block; padding: 10px 14px; border-radius: 10px; font-weight: 600; text-decoration: none; background: var(--ink); color: #fff; }
+    .en-notice .en-actions a.ghost { background: none; color: var(--ink); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/en/" style="text-decoration:none">Banner<span class="logo-accent">Bot</span></a>
+      <div class="header-right">
+        <a class="header-badge" href="/" hreflang="ru" lang="ru" style="text-decoration:none">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <h1 class="page-title">Banner layout maker for print: design online, get a CMYK PDF</h1>
+
+  <main class="main-content">
+
+    <div class="preview-col">
+      <div class="card preview-card" id="preview-card">
+        <div class="preview-wrap" id="preview-wrap">
+          <div class="preview-placeholder" id="preview-placeholder">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect x="2" y="2" width="36" height="36" rx="4" stroke="#c8c4bc" stroke-width="2"/>
+              <path d="M8 28L15 18L20 24L27 14L32 28H8Z" fill="#c8c4bc"/>
+            </svg>
+            <span>Set the options</span>
+          </div>
+          <img id="preview-img" class="preview-img hidden" alt="Banner preview">
+          <div class="preview-loader hidden" id="preview-loader">
+            <div class="spinner"></div>
+          </div>
+        </div>
+        <div class="preview-meta" id="preview-meta"></div>
+      </div>
+    </div>
+
+    <div class="settings-col">
+
+      <div class="card" id="card-size">
+        <div class="card-label">Banner size</div>
+        <div class="size-grid" id="size-grid"></div>
+        <div class="custom-size-block" id="custom-size-block">
+          <div class="card-label" style="margin-top:14px;">Custom size</div>
+          <div class="custom-size-fields">
+            <input class="custom-dim-input" id="custom-w" type="number" min="100" max="3000" step="1" placeholder="WIDTH, mm">
+            <input class="custom-dim-input" id="custom-h" type="number" min="100" max="3000" step="1" placeholder="HEIGHT, mm">
+          </div>
+          <div class="custom-size-hint" id="custom-size-hint">100 to 3000 mm per side</div>
+        </div>
+      </div>
+
+      <div class="card" id="card-colors">
+        <div class="card-label">Colors</div>
+        <div class="color-section">
+          <div class="color-row-label">Background</div>
+          <div class="color-swatches" id="bg-swatches"></div>
+        </div>
+        <div class="color-section">
+          <div class="color-row-label">Text</div>
+          <div class="color-swatches" id="text-swatches"></div>
+        </div>
+      </div>
+
+      <div class="card" id="card-text">
+        <div class="card-label-row">
+          <span class="card-label">Text</span>
+          <button class="add-line-btn" id="add-line-btn" title="Add a line">+ line</button>
+        </div>
+        <div class="text-lines" id="text-lines"></div>
+      </div>
+
+      <div class="card" id="card-font">
+        <div class="card-label">Font</div>
+        <div class="font-list" id="font-list"></div>
+      </div>
+
+      <div class="en-notice" id="en-notice">
+        <h2>Preview is free. The PDF is paid: 299 RUB.</h2>
+        <p>The file is a regular PDF: CMYK, fonts converted to outlines, page size equal to banner size (1:1). The price does not depend on the size.</p>
+        <p>Payment goes through YooKassa and currently works only with cards it accepts: cards issued in Russia, Mir cards of banks in some countries, Belkart, Korti Milli, Express Pay and APRA. Which cards work depends on your bank, and the list changes. International Visa and Mastercard cards are not accepted yet.</p>
+        <p>The checkout is in Russian. Need help or a different way to pay? Tell us.</p>
+        <div class="en-actions">
+          <a href="/" hreflang="ru" data-track="cta_click" data-track-detail="en-order-ru">Open the checkout (Russian)</a>
+          <a class="ghost" href="https://t.me/ale007xd" target="_blank" rel="noopener" data-track="cta_click" data-track-detail="en-interest">I need international payment</a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <section class="seo-info" aria-labelledby="seo-how">
+    <div class="seo-inner">
+      <h2 id="seo-how">How it works</h2>
+      <ol>
+        <li><strong>Set up the layout.</strong> Choose a standard size or your own, from 100 to 3000 mm per side. Enter up to 6 lines of text, pick a font and colors. The preview updates as you type.</li>
+        <li><strong>Check the preview.</strong> The preview carries a watermark. The finished PDF does not.</li>
+        <li><strong>Get the PDF.</strong> After payment the file is issued immediately. One free text correction is possible within 24 hours after payment.</li>
+      </ol>
+
+      <h2>What is in the PDF</h2>
+      <ul>
+        <li><strong>CMYK color.</strong> Ink values are set directly; no color profile is embedded, so the printer's RIP decides the final conversion.</li>
+        <li><strong>Fonts as outlines.</strong> Letters are converted to curves, so the print shop does not need the fonts.</li>
+        <li><strong>Scale 1:1.</strong> The page size equals the banner size.</li>
+        <li><strong>30 mm margins.</strong> Text stays inside a 30 mm margin from the edge. There is no bleed or crop marks in the file.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Will the file suit my print shop?</summary>
+        <p>It is a regular PDF: CMYK, fonts as outlines, 1:1. Requirements differ between print shops, so check yours first, especially bleed and the color profile.</p>
+      </details>
+      <details>
+        <summary>Can I add a logo or a picture?</summary>
+        <p>Not in the constructor: it makes text banners (size, up to 6 lines, font, colors). A banner with an image is a separate custom order; the page is in Russian.</p>
+      </details>
+      <details>
+        <summary>Why can't I pay with my Visa or Mastercard?</summary>
+        <p>The payment provider currently accepts cards issued in Russia and some other cards listed above, not international Visa or Mastercard. We do not hide this: the preview stays free.</p>
+      </details>
+      <details>
+        <summary>Is the interface available in other languages?</summary>
+        <p>Russian and English. The terms, privacy policy and payment details are in Russian: <a href="/privacy/" hreflang="ru">privacy policy</a>, <a href="/requisites.html" hreflang="ru">seller details</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 BannerBot</span>
+      <nav class="footer-links">
+        <a class="footer-link" href="/" hreflang="ru" lang="ru">Русская версия</a>
+        <a class="footer-link" href="/privacy/" hreflang="ru">Privacy (Russian)</a>
+        <a class="footer-link" href="/requisites.html" hreflang="ru">Seller details (Russian)</a>
+        <a class="footer-link" href="https://t.me/ale007xd" target="_blank" rel="noopener">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/kit.js?v=3"></script>
+  <script src="/en/constructor.js?v=1"></script>
+</body>
+</html>

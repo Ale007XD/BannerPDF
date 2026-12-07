@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://bannerbot.ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/"/>
   </url>
   <url>
     <loc>https://bannerbot.ru/requisites.html</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/"/>
   </url>
   <url>
     <loc>https://bannerbot.ru/razmery-bannerov/</loc>
@@ -53,6 +60,9 @@
   </url>
   <url>
     <loc>https://bannerbot.ru/zakaz-banner-s-kartinkoy/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-drugih-stran/</loc>
   </url>
   <url>
     <loc>https://bannerbot.ru/privacy/</loc>

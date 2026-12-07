@@ -71,6 +71,7 @@ def build_render_data(config: dict) -> dict:
         "text_color": config["text_color"],
         "text_lines": clean_lines,
         "font":       config["font"],
+        "lang":       config.get("lang"),   # язык надписи на превью (None = русский)
     }
 
 

@@ -117,3 +117,23 @@ class TestPreviewEndpoint:
             payload = dict(VALID_PREVIEW, bg_color=color, text_color="Черный")
             resp = await client.post("/api/preview", json=payload)
             assert resp.status_code == 200, f"bg_color={color} вернул {resp.status_code}"
+
+
+class TestPreviewLang:
+
+    @pytest.mark.asyncio
+    async def test_lang_en_is_accepted_and_forwarded(self, client, monkeypatch):
+        import web.api.routers.preview as pv
+        seen = {}
+        monkeypatch.setattr(pv, "render_preview_base64", lambda cfg: seen.update(cfg) or "AAAA")
+        resp = await client.post("/api/preview", json={**VALID_PREVIEW, "lang": "en"})
+        assert resp.status_code == 200 and seen["lang"] == "en"
+
+    @pytest.mark.asyncio
+    async def test_lang_is_optional_and_unknown_is_rejected(self, client, monkeypatch):
+        import web.api.routers.preview as pv
+        seen = {}
+        monkeypatch.setattr(pv, "render_preview_base64", lambda cfg: seen.update(cfg) or "AAAA")
+        assert (await client.post("/api/preview", json=VALID_PREVIEW)).status_code == 200
+        assert "lang" not in seen
+        assert (await client.post("/api/preview", json={**VALID_PREVIEW, "lang": "de"})).status_code == 422
