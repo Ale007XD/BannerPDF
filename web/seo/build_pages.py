@@ -481,7 +481,7 @@ PAY_COUNTRIES = [
 PAGES.append(dict(
     slug="oplata-iz-drugih-stran", title="Оплата макета баннера картами Белкарт, Мир, Корти Милли из других стран",
     desc="Какими картами можно оплатить макет баннера за 299 ₽ из Беларуси, Казахстана, Армении, Киргизии, Таджикистана и других стран: Белкарт, Мир, Корти Милли, АПРА, Express Pay.",
-    h1="Оплата макета баннера из других стран", related=["razmery-bannerov", "pechat-po-gotovomu-pdf", "trebovaniya-k-maketu"],
+    h1="Оплата макета баннера из других стран", related=["razmery-bannerov", "pechat-po-gotovomu-pdf"],
     lead="Оплата идёт через ЮKassa, цена 299 ₽ за один PDF. Ниже какие карты она принимает и от чего зависит, пройдёт ли платёж у вас. Превью макета бесплатное, платить нужно только за файл.",
     sections=[("Какие карты принимаются", [
                   "По информации ЮKassa принимаются карты, выпущенные в России, карты «Мир» банков некоторых стран, а также Белкарт, Корти Милли, Express Pay и АПРА.",
@@ -496,6 +496,47 @@ PAGES.append(dict(
          ("Можно ли заплатить картой Visa или Mastercard не из России?", "Сейчас нет: такие карты в перечне ЮKassa не названы."),
          ("Есть ли версия на английском?", "Есть: <a href=\"/en/\" hreflang=\"en\">конструктор на английском</a>. Страница оплаты остаётся на русском.")]))
 
+
+# Гео-страницы: одна на страну или группу из матрицы ЮKassa. Содержание только то, что известно: какие карты
+# принимаются; без цен в местной валюте и без обещаний. Общий текст и таблица по странам на hub-странице.
+GEO = [
+    ("oplata-iz-belarusi", "Беларуси", "Беларусь", "Белкарт; карты «Мир» местных банков",
+     "Белкарт", "Белкарт есть в перечне карт ЮKassa. Пройдёт ли платёж, зависит от вашего банка."),
+    ("oplata-iz-kazahstana", "Казахстана", "Казахстан", "карты «Мир», выпущенные банками Казахстана из списка банков-партнёров ЮKassa",
+     "«Мир»", "Карты «Мир» казахстанских банков принимаются только у банков из списка партнёров ЮKassa; список меняется."),
+    ("oplata-iz-armenii", "Армении", "Армения", "карты «Мир», выпущенные банками Армении из списка банков-партнёров ЮKassa",
+     "«Мир»", "Карты «Мир» армянских банков принимаются только у банков из списка партнёров ЮKassa; список меняется."),
+    ("oplata-iz-kirgizii", "Киргизии", "Киргизия", "карты «Мир», выпущенные банками Киргизии из списка банков-партнёров ЮKassa",
+     "«Мир»", "Карты «Мир» киргизских банков принимаются только у банков из списка партнёров ЮKassa; список меняется."),
+    ("oplata-iz-tadzhikistana", "Таджикистана", "Таджикистан", "Корти Милли; карты «Мир» местных банков",
+     "Корти Милли", "Корти Милли есть в перечне карт ЮKassa. Пройдёт ли платёж, зависит от вашего банка."),
+    ("oplata-iz-abhazii-i-yuzhnoj-osetii", "Абхазии и Южной Осетии", "Абхазия и Южная Осетия", "АПРА, Express Pay",
+     "АПРА и Express Pay", "АПРА и Express Pay есть в перечне карт ЮKassa. Пройдёт ли платёж, зависит от вашего банка."),
+]
+GEO_SLUGS = [g[0] for g in GEO]
+
+
+def geo_page(slug, gen, name, cards, short, note):
+    others = ["oplata-iz-drugih-stran", "razmery-bannerov", "pechat-po-gotovomu-pdf"]
+    return dict(
+        slug=slug, title=f"Оплата макета баннера из {gen}: какие карты принимаются",
+        desc=f"Как оплатить макет баннера за 299 ₽ из {gen}: {cards}. Что не принимается и от чего зависит, пройдёт ли платёж.",
+        h1=f"Оплата макета баннера из {gen}", related=others,
+        lead=f"Конструктор работает из любой страны, превью бесплатное. Платить нужно за PDF: 299 ₽ через ЮKassa. Из {gen} обычно проходят: {cards}.",
+        sections=[("Какие карты проходят", [note, "Это ориентир, а не гарантия: список банков у ЮKassa меняется, и точный ответ зависит от вашего банка.",
+                                            "Общая таблица по всем странам: <a href=\"/oplata-iz-drugih-stran/\">оплата из других стран</a>."]),
+                  ("Что не проходит", ["Карты Visa и Mastercard, выпущенные банками за пределами России, в перечне ЮKassa не названы, поэтому оплатить ими сейчас нельзя. Страница оплаты открывается на русском языке."]),
+                  ("Как оплатить", ["<ol><li>Откройте конструктор, выберите размер, введите текст и проверьте превью.</li>"
+                                    "<li>Нажмите кнопку получения PDF и выберите способ оплаты, который предложит ЮKassa вашей карте.</li>"
+                                    "<li>После подтверждения платежа файл выдаётся сразу. Регистрация не нужна.</li></ol>"])],
+        faq=[(f"Можно ли заплатить картой {short} из {gen}?", note),
+             ("В какой валюте списываются деньги?", "Цена 299 российских рублей. Банк пересчитает её по своему курсу, комиссию за пересчёт устанавливает банк."),
+             ("Что делать, если платёж не прошёл?", "Попробуйте другую карту или напишите нам: <a href=\"/zakaz-banner-s-kartinkoy/\">контакты</a> указаны на странице заказа макета.")])
+
+
+for _g in GEO:
+    PAGES.append(geo_page(*_g))
+next(q for q in PAGES if q["slug"] == "oplata-iz-drugih-stran")["related"] = GEO_SLUGS + ["razmery-bannerov", "pechat-po-gotovomu-pdf"]
 
 PAGES.append(dict(
     slug="privacy", title="Политика обработки персональных данных — BannerBot",
@@ -544,7 +585,33 @@ CTA = {
 }
 
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pages_en  # noqa: E402
+
+_en_pages, _en_tok = pages_en.build(table, TOK)
+TOK.update(_en_tok)
+PAGES.extend(_en_pages)
+
+# Пары «русская страница → английская»: hreflang в обе стороны и sitemap
+TRANSLATIONS = {
+    "razmery-bannerov": "en/banner-sizes",
+    "vysota-shrifta": "en/text-height-by-distance",
+    "lyuversy-i-podgib": "en/grommets-and-hem",
+    "trebovaniya-k-maketu": "en/print-file-requirements",
+    "oplata-iz-drugih-stran": "en/payment-methods",
+}
+for _p in PAGES:
+    for _ru, _en in TRANSLATIONS.items():
+        if _p["slug"] == _ru:
+            _p["alternates"] = {"en": f"/{_en}/"}
+        elif _p["slug"] == _en:
+            _p["alternates"] = {"ru": f"/{_ru}/"}
+
+
 def cta_href(slug):
+    if slug.startswith("en/"):
+        return "/en/"
     params = CTA.get(slug)
     return "/?" + urlencode(params, quote_via=quote) if params else "/"
 
@@ -566,7 +633,14 @@ def hreflang_links(p) -> str:
     return out + f'<link rel="alternate" hreflang="x-default" href="{versions[DEFAULT_LANG]}">\n' if DEFAULT_LANG in versions else out
 
 
+UI = {
+    "ru": dict(cta="Собрать макет — 299 ₽", faq="Частые вопросы", see="Читайте также", home="/", req="Реквизиты и оплата", priv="Политика обработки персональных данных", ru_attr=""),
+    "en": dict(cta="Try the layout preview, free", faq="Frequently asked questions", see="See also", home="/en/", req="Seller details (Russian)", priv="Privacy policy (Russian)", ru_attr=' hreflang="ru"'),
+}
+
+
 def render(p):
+    ui = UI[p.get("lang", DEFAULT_LANG)]
     title_by_slug = {q["slug"]: q["h1"] for q in PAGES}
     body = ""
     for h2, blocks in p["sections"]:
@@ -578,11 +652,11 @@ def render(p):
     url = f"{SITE}/{p['slug']}/"
     def cta(pos, margin):
         return (f'<p style="margin-top:{margin}px"><a class="btn" data-track="cta_click" data-track-detail="{pos}" '
-                f'href="{cta_href(p["slug"])}">Собрать макет — 299 ₽</a></p>')
+                f'href="{cta_href(p["slug"])}">{ui["cta"]}</a></p>')
     # Две кнопки: сверху (видна без прокрутки) и внизу; метка top/bottom показывает, какая работает.
     cta_html = "" if p.get("nocta") else cta("bottom", 32)
     cta_top = "" if p.get("nocta") else cta("top", 16) + "\n"
-    rel_html = f'<p class="bc">Читайте также: {rel}</p>' if p["related"] else ""
+    rel_html = f'<p class="bc">{ui["see"]}: {rel}</p>' if p["related"] else ""
     ld = ('{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
           f'{{"@type":"ListItem","position":1,"name":"BannerBot","item":"{SITE}/"}},'
           f'{{"@type":"ListItem","position":2,"name":"{p["h1"]}","item":"{url}"}}]}}')
@@ -609,14 +683,14 @@ def render(p):
 <style>{CSS}</style>
 </head>
 <body><main>
-<p class="bc"><a href="/">BannerBot</a> › {p['h1']}</p>
+<p class="bc"><a href="{ui['home']}">BannerBot</a> › {p['h1']}</p>
 <h1>{p['h1']}</h1>
 <p>{p['lead']}</p>
 {cta_top}{body}
-<h2>Частые вопросы</h2>{faq}
+<h2>{ui['faq']}</h2>{faq}
 {cta_html}
 {rel_html}
-<p class="bc"><a href="/requisites.html">Реквизиты и оплата</a> · <a href="/privacy/">Политика обработки персональных данных</a></p>
+<p class="bc"><a href="/requisites.html"{ui['ru_attr']}>{ui['req']}</a> · <a href="/privacy/"{ui['ru_attr']}>{ui['priv']}</a></p>
 </main>
 <script src="/kit.js?v=3" defer></script>
 </body></html>
@@ -644,7 +718,7 @@ def sitemap_xml(pages) -> str:
 def main():
     for p in PAGES:
         d = OUT / p["slug"]
-        d.mkdir(exist_ok=True)
+        d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(render(p), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(sitemap_xml(PAGES), encoding="utf-8")
 

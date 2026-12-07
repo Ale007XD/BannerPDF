@@ -15,15 +15,23 @@
   </url>
   <url>
     <loc>https://bannerbot.ru/razmery-bannerov/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/banner-sizes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/razmery-bannerov/"/>
   </url>
   <url>
     <loc>https://bannerbot.ru/vysota-shrifta/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/text-height-by-distance/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/vysota-shrifta/"/>
   </url>
   <url>
     <loc>https://bannerbot.ru/lyuversy-i-podgib/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/grommets-and-hem/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/lyuversy-i-podgib/"/>
   </url>
   <url>
     <loc>https://bannerbot.ru/trebovaniya-k-maketu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/print-file-requirements/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/trebovaniya-k-maketu/"/>
   </url>
   <url>
     <loc>https://bannerbot.ru/baner-arenda/</loc>
@@ -63,8 +71,53 @@
   </url>
   <url>
     <loc>https://bannerbot.ru/oplata-iz-drugih-stran/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/payment-methods/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/oplata-iz-drugih-stran/"/>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-belarusi/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-kazahstana/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-armenii/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-kirgizii/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-tadzhikistana/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/oplata-iz-abhazii-i-yuzhnoj-osetii/</loc>
   </url>
   <url>
     <loc>https://bannerbot.ru/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/en/banner-sizes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/banner-sizes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/razmery-bannerov/"/>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/en/text-height-by-distance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/text-height-by-distance/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/vysota-shrifta/"/>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/en/grommets-and-hem/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/grommets-and-hem/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/lyuversy-i-podgib/"/>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/en/print-file-requirements/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/print-file-requirements/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/trebovaniya-k-maketu/"/>
+  </url>
+  <url>
+    <loc>https://bannerbot.ru/en/payment-methods/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/payment-methods/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bannerbot.ru/oplata-iz-drugih-stran/"/>
   </url>
 </urlset>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text height on a banner by distance: table and calculator</title>
+<meta name="description" content="What letter height a banner needs to be readable from 10, 20 or 50 metres. A table, a calculator and the maximum height by banner width.">
+<link rel="canonical" href="https://bannerbot.ru/en/text-height-by-distance/">
+<link rel="alternate" hreflang="en" href="https://bannerbot.ru/en/text-height-by-distance/">
+<link rel="alternate" hreflang="ru" href="https://bannerbot.ru/vysota-shrifta/">
+<link rel="alternate" hreflang="x-default" href="https://bannerbot.ru/vysota-shrifta/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="BannerBot">
+<meta property="og:title" content="Text height on a banner by distance: table and calculator"><meta property="og:description" content="What letter height a banner needs to be readable from 10, 20 or 50 metres. A table, a calculator and the maximum height by banner width."><meta property="og:url" content="https://bannerbot.ru/en/text-height-by-distance/">
+<meta property="og:image" content="https://bannerbot.ru/static/og/og-image.jpg">
+<meta property="og:image:secure_url" content="https://bannerbot.ru/static/og/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Text height on a banner by viewing distance">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Text height on a banner by distance: table and calculator">
+<meta name="twitter:description" content="What letter height a banner needs to be readable from 10, 20 or 50 metres. A table, a calculator and the maximum height by banner width."><meta name="twitter:image" content="https://bannerbot.ru/static/og/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BannerBot","item":"https://bannerbot.ru/"},{"@type":"ListItem","position":2,"name":"Text height on a banner by viewing distance","item":"https://bannerbot.ru/en/text-height-by-distance/"}]}</script>
+<style>body{margin:0;background:#f2f0eb;color:#1a1a1a;font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:16px 20px 40px}a{color:#ff3c00}h1{font-size:28px;line-height:1.2}h2{margin-top:32px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d8d4cc;padding:6px 10px;text-align:left}.btn{display:inline-block;background:#ff3c00;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600}li{margin:14px 0}small{color:#5a5650}.ex{font-weight:600}.calc label{display:block;margin:8px 0}input,select{font-size:16px;padding:4px}.bc{font-size:14px}details{margin:8px 0}</style>
+</head>
+<body><main>
+<p class="bc"><a href="/en/">BannerBot</a> › Text height on a banner by viewing distance</p>
+<h1>Text height on a banner by viewing distance</h1>
+<p>Two rules of thumb: text is comfortable to read at about 25 mm of capital height per 3 m of distance, and the reading limit is about 1 mm per 0.3 m. These are guidelines, not a standard: the result depends on the font, contrast and lighting.</p>
+<p style="margin-top:16px"><a class="btn" data-track="cta_click" data-track-detail="top" href="/en/">Try the layout preview, free</a></p>
+<h2>Table</h2><div class="tw"><table><tr><th>Distance, m</th><th>Distance, ft</th><th>Comfortable: capital letter height, mm</th><th>Reading limit, mm</th></tr><tr><td>5</td><td>16</td><td>42</td><td>17</td></tr><tr><td>10</td><td>33</td><td>83</td><td>33</td></tr><tr><td>20</td><td>66</td><td>167</td><td>67</td></tr><tr><td>30</td><td>98</td><td>250</td><td>100</td></tr><tr><td>50</td><td>164</td><td>417</td><td>167</td></tr><tr><td>100</td><td>328</td><td>833</td><td>333</td></tr></table></div><h2>Calculator</h2><div class="calc"><label>Distance to the banner, m <input id="d" type="number" value="20" min="1"></label>
+<p id="o1"></p>
+<label>Banner width, mm <input id="w" type="number" value="2000" min="100" max="3000"></label>
+<label>Characters in the longest line <input id="n" type="number" value="12" min="1"></label>
+<label>Font <select id="f"><option value="1.17">Golos Text / Tenor Sans</option>
+<option value="1.56">Fira Sans Cond / PT Sans Narrow</option>
+<option value="1.09">Caveat (handwritten)</option></select></label>
+<p id="o2"></p></div>
+<script>(function(){var $=function(i){return document.getElementById(i)};function r(){
+var d=+$('d').value||1;$('o1').textContent='Capital letter height: comfortable from '+Math.round(d/0.12)+' mm, reading limit about '+Math.round(d/0.3)+' mm.';
+var u=(+$('w').value||100)-60,n=+$('n').value||1,k=+$('f').value,c=k*u/n;
+$('o2').textContent='A line '+u+' mm wide fits capitals up to ~'+Math.round(c)+' mm tall, comfortable to read from '+Math.round(c*0.12)+' m.';}
+['d','w','n','f'].forEach(function(i){$(i).addEventListener('input',r)});r();})();</script><p>The second result is an estimate: the capital height as a share of line width per character is taken as 1.17 for ordinary sans-serif fonts, 1.56 for narrow ones and 1.09 for Caveat (in capitals).</p><h2>For a moving viewer</h2><p>Beside a road the text has to be read in a couple of seconds. At 60 km/h (about 17 m/s) that is roughly 35 to 50 m: a comfortable letter height is 300 to 400 mm, so there must be few lines.</p>
+<h2>Frequently asked questions</h2><details><summary>Why does a long phone number come out small?</summary><p>A line is limited by the banner width: the more characters, the smaller the type. Shorten the text or use a wider banner.</p></details>
+<p style="margin-top:32px"><a class="btn" data-track="cta_click" data-track-detail="bottom" href="/en/">Try the layout preview, free</a></p>
+<p class="bc">See also: <a href="/en/banner-sizes/">Banner sizes: which one to choose</a> · <a href="/en/print-file-requirements/">Banner print file requirements</a></p>
+<p class="bc"><a href="/requisites.html" hreflang="ru">Seller details (Russian)</a> · <a href="/privacy/" hreflang="ru">Privacy policy (Russian)</a></p>
+</main>
+<script src="/kit.js?v=3" defer></script>
+</body></html>
