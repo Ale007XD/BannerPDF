@@ -172,24 +172,19 @@ def test_english_pages_do_not_sell_or_promise():
             assert word not in text, (p["slug"], word)
 
 
-def test_geo_pages_are_distinct_hedged_and_listed():
-    assert len(GEO_PAGES) == 6
-    assert len({p["title"] for p in GEO_PAGES}) == len({p["desc"] for p in GEO_PAGES}) == len({p["h1"] for p in GEO_PAGES}) == 6
+def test_no_templated_geo_pages_are_published_and_old_urls_redirect_to_hub():
     sitemap = (FRONT / "sitemap.xml").read_text(encoding="utf-8")
+    conf = (WEB / "nginx" / "default.conf").read_text(encoding="utf-8")
+    for slug in bp.GEO_SLUGS:
+        assert slug not in sitemap and not (FRONT / slug).exists(), slug
+        assert f"location = /{slug}/ {{ return 301 /oplata-iz-drugih-stran/; }}" in conf
+    assert not [p for p in bp.PAGES if p["slug"] in bp.GEO_SLUGS]
+
+
+def test_hub_answers_each_country_with_only_cards_from_the_known_matrix():
     hub = _html("oplata-iz-drugih-stran")
-    for p in GEO_PAGES:
-        html = _html(p["slug"])
-        assert f"/{p['slug']}/" in sitemap and f'href="/{p["slug"]}/"' in hub
-        assert "меняется" in html and "не названы" in html
-        low = html.lower()
-        assert "гарантир" not in low.replace("это ориентир, а не гарантия", "")
-        assert "Visa" in html
-
-
-def test_geo_pages_mention_only_cards_from_the_known_matrix():
-    wanted = {"oplata-iz-belarusi": "Белкарт", "oplata-iz-tadzhikistana": "Корти Милли",
-              "oplata-iz-abhazii-i-yuzhnoj-osetii": "АПРА", "oplata-iz-kazahstana": "«Мир»",
-              "oplata-iz-armenii": "«Мир»", "oplata-iz-kirgizii": "«Мир»"}
-    for slug, card in wanted.items():
-        assert card in _html(slug), slug
-    assert "Белкарт" not in _html("oplata-iz-kazahstana")
+    for _slug, gen, _name, _cards, _short, note in bp.GEO:
+        assert f"Можно ли заплатить из {gen}?" in hub, gen
+        assert note.replace("«", "«") in hub
+    assert hub.count("Белкарт") >= 2 and "Белкарт" not in next(n for _s, g, _n, _c, _sh, n in bp.GEO if g == "Казахстана")
+    assert "меняется" in hub and "не названы" in hub and "гарантир" not in hub.lower().replace("гарантировать результат заранее нельзя", "")
